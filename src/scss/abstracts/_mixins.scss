@@ -1,0 +1,86 @@
+@use 'abstracts/variables' as *;
+
+// Media Queries
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == sm {
+      @media (min-width: $breakpoint-sm) { @content; }
+    }
+    @if $breakpoint == md {
+      @media (min-width: $breakpoint-md) { @content; }
+    }
+    @if $breakpoint == lg {
+      @media (min-width: $breakpoint-lg) { @content; }
+    }
+    @if $breakpoint == xl {
+      @media (min-width: $breakpoint-xl) { @content; }
+    }
+  }
+  
+  // Flexbox
+  @mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  @mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  // Container
+  @mixin container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-sm;
+    
+    @include respond-to(md) {
+      padding: 0 $spacing-md;
+    }
+  }
+  
+  // Button
+  @mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-sm $spacing-md;
+    border: none;
+    border-radius: $border-radius-md;
+    font-family: $font-family-primary;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: $transition-base;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+  
+  // Text truncate
+  @mixin text-truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  
+  // Aspect ratio
+  @mixin aspect-ratio($ratio: 1) {
+    position: relative;
+    
+    &::before {
+      content: '';
+      display: block;
+      padding-top: math.div(1, $ratio) * 100%;
+    }
+    
+    * {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+  }  

@@ -1,0 +1,108 @@
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 600px;
+  padding-top: 120px;
+  @include flex-center;
+  overflow: hidden;
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+  }
+
+  &__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -2;
+  }
+
+  &__content {
+    position: relative;
+    text-align: center;
+    color: $color-white;
+    z-index: 2;
+    
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  &__container {
+    @include container;
+    max-width: 800px;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-bottom: $spacing-md;
+
+    &--highlight {
+      color: $color-secondary;
+      text-shadow: 0 0 20px rgba(243, 156, 18, 0.5);
+    }
+  }
+
+  &__description {
+    font-size: $font-size-large;
+    margin-bottom: $spacing-xl;
+    opacity: 0.9;
+    line-height: 1.8;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  &__button {
+    @include button-base;
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-large;
+    min-width: 180px;
+
+    &--primary {
+      background: $gradient-primary;
+      color: $color-white;
+      box-shadow: $shadow-lg;
+
+      &:hover {
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    &--secondary {
+      background: transparent;
+      color: $color-white;
+      border: 2px solid $color-white;
+
+      &:hover {
+        background: $color-white;
+        color: $color-gray-dark;
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
+
+.characters {
+  padding: $spacing-xxl 0;
+  background: $color-gray-light;
+  
+  &__container {
+    @include container;
+  }
+  
+  &__title {
+    text-align: center;
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__subtitle {
+    text-align: center;
+    color: $color-gray;
+    margin-bottom: $spacing-xl;
+    font-size: $font-size-large;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $spacing-lg;
+    
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.character-card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-lg;
+  }
+  
+  &__image {
+    position: relative;
+    // Corrigido: removido o uso do namespace math, usando divisão simples
+    // Substituído o mixin aspect-ratio(4, 5) por código CSS equivalente
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: $transition-base;
+  }
+  
+  &:hover &__img {
+    transform: scale(1.1);
+  }
+  
+  &__element {
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-sm;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    @include flex-center;
+    font-size: 1.2rem;
+    
+    &--pyro {
+      background: $pyro-gradient;
+    }
+    
+    &--anemo {
+      background: $anemo-gradient;
+    }
+    
+    &--geo {
+      background: $geo-gradient;
+    }
+  }
+  
+  &__content {
+    padding: $spacing-md;
+  }
+  
+  &__name {
+    margin-bottom: $spacing-xs;
+    color: $color-gray-dark;
+  }
+  
+  &__description {
+    color: $color-gray;
+    margin-bottom: $spacing-sm;
+    line-height: 1.6;
+  }
+  
+  &__rarity {
+    color: $color-secondary;
+    font-size: $font-size-large;
+  }
+}

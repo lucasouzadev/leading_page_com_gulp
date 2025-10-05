@@ -1,0 +1,267 @@
+// Abstracts
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as mixins;
+
+// Base
+@use 'base/reset';
+@use 'base/typography';
+
+// Components
+@use 'components/header';
+@use 'components/hero';
+@use 'components/characters';
+@use 'components/features';
+@use 'components/footer';
+
+// Utilities
+.container {
+  @include mixins.container;
+}
+
+.section {
+  padding: $spacing-xxl 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: $spacing-xs; }
+.mb-2 { margin-bottom: $spacing-sm; }
+.mb-3 { margin-bottom: $spacing-md; }
+.mb-4 { margin-bottom: $spacing-lg; }
+.mb-5 { margin-bottom: $spacing-xl; }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: $spacing-xs; }
+.mt-2 { margin-top: $spacing-sm; }
+.mt-3 { margin-top: $spacing-md; }
+.mt-4 { margin-top: $spacing-lg; }
+.mt-5 { margin-top: $spacing-xl; }
+
+// Animações
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+// Utilitários responsivos
+.hidden-mobile {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    display: none !important;
+  }
+}
+
+.hidden-desktop {
+  @include mixins.respond-to(md) {
+    display: none !important;
+  }
+}
+
+.visible-mobile {
+  display: none !important;
+  
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    display: block !important;
+  }
+}
+
+.visible-desktop {
+  display: none !important;
+  
+  @include mixins.respond-to(md) {
+    display: block !important;
+  }
+}
+
+// Estados de carregamento
+.loading {
+  position: relative;
+  color: transparent !important;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid $color-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Notificações
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-md;
+  background: $color-white;
+  box-shadow: $shadow-lg;
+  transform: translateX(400px);
+  transition: $transition-base;
+  z-index: 9999;
+  
+  &--success {
+    border-left: 4px solid #27ae60;
+    color: #27ae60;
+  }
+  
+  &--error {
+    border-left: 4px solid $color-accent;
+    color: $color-accent;
+  }
+  
+  &--info {
+    border-left: 4px solid $color-primary;
+    color: $color-primary;
+  }
+  
+  &.show {
+    transform: translateX(0);
+  }
+}
+
+// Estados do Header
+.menu-open {
+  overflow: hidden;
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: $shadow-md;
+}
+
+.header__menu-link.active {
+  color: $color-primary;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: $color-primary;
+  }
+}
+
+// Estados de formulário
+.error {
+  border-color: $color-accent !important;
+  box-shadow: 0 0 0 3px fade-color($color-accent, 0.9) !important;
+}
+
+// Efeitos especiais do card de personagem
+.character-card {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+    pointer-events: none;
+  }
+  
+  &:hover::before {
+    transform: translateX(100%);
+  }
+}
+
+// Vídeo responsivo
+.hero__video {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    display: none;
+  }
+}
+
+// Estilos específicos para mobile
+@media (max-width: #{$breakpoint-md - 1px}) {
+  .hero {
+    background: $gradient-hero;
+  }
+  
+  .characters__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .download__platforms {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero__buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+// Estilos para impressão
+@media print {
+  .header,
+  .download,
+  .footer {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+  
+  img {
+    max-width: 100% !important;
+  }
+}
